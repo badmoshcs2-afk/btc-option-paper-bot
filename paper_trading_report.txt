@@ -1,0 +1,8 @@
+====================================================================================
+COMPLETE 10-LOT BTC PAPER OPTION SELLER REPORT | 2026-12-08 23:56:17 IST
+====================================================================================
+Open Trades   : 2
+Closed Trades : 0
+
+Status: Collecting live Delta Exchange data and waiting for strategy triggers.
+Once trades open and close, win rate, gross profit, gross loss, and net PnL appear here.
