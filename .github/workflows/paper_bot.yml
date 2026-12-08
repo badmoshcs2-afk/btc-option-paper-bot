@@ -34,8 +34,3 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add btc_options_history.db paper_trading_report.txt
           git diff --staged --quiet || (git commit -m "Update paper trades, win rate, and PnL report" && git push)
-```[cite: 2]
-
-### Where to Put It
-* **On GitHub:** Open your repository, click **Add file** -> **Create new file**, and type `.github/workflows/paper_bot.yml` in the filename field before pasting the YAML above[cite: 2].
-* **On your PC (optional):** If you clone or download your repository later, it will sit inside your project folder at `.github\workflows\paper_bot.yml`[cite: 2].
