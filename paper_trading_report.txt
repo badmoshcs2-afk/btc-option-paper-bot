@@ -1,8 +1,21 @@
 ====================================================================================
-COMPLETE 10-LOT BTC PAPER OPTION SELLER REPORT | 2026-12-08 23:56:17 IST
+COMPLETE 10-LOT BTC PAPER OPTION SELLER REPORT | 2026-12-09 09:30:11 IST
 ====================================================================================
 Open Trades   : 2
-Closed Trades : 0
+Closed Trades : 3
+Win Rate      : 100.00% (3 Wins / 0 Losses)
+Gross Profit  : +$263.32
+Gross Loss    : -$0.00
+Net PnL       : $+263.32 (10 lots per trade)
+Best / Worst  : +$114.31 / $+73.60
 
-Status: Collecting live Delta Exchange data and waiting for strategy triggers.
-Once trades open and close, win rate, gross profit, gross loss, and net PnL appear here.
+--- PERFORMANCE BY STRATEGY ---
+            strategy  trades  wins  win_rate_pct  gross_profit_usd  gross_loss_usd  net_pnl_usd
+HIGH_OI_EXIT_OI_DROP       1     1         100.0             75.41             0.0        75.41
+  RANGE_STRANGLE_LEG       2     2         100.0            187.91             0.0       187.91
+
+--- RECENT CLOSED TRADES (UP TO 20) ---
+ id             strategy             symbol  lots  entry_price  exit_price     exit_reason  total_pnl_usd  win
+  5   RANGE_STRANGLE_LEG P-BTC-44200-091226    10      13.4193      6.0598 TAKE_PROFIT_HIT          73.60    1
+  2   RANGE_STRANGLE_LEG P-BTC-42000-091226    10      13.3445      1.9134 TAKE_PROFIT_HIT         114.31    1
+  1 HIGH_OI_EXIT_OI_DROP P-BTC-40000-091226    10       8.6574      1.1166 TAKE_PROFIT_HIT          75.41    1
