@@ -25,8 +25,10 @@ jobs:
       - name: Install dependencies
         run: pip install pandas requests numpy
 
-      - name: Run 10-lot paper option selling bot cycle
-        run: python complete_paper_seller_bot.py
+      - name: Run main 10-lot paper option selling bot
+        run: python complete_paper_seller_bot.py &
+             python strategy_lab.py &
+             wait
 
       - name: Generate backtest HTML report
         run: python generate_backtest_dashboard.py
@@ -35,5 +37,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add btc_options_history.db paper_trading_report.txt backtest_report.html
-          git diff --staged --quiet || (git commit -m "Update paper trades, win rate, and PnL reports" && git push)
+          git add btc_options_history.db paper_trading_report.txt strategy_lab_report.txt backtest_report.html
+          git diff --staged --quiet || (git commit -m "Update main bot, strategy lab leaderboard, and reports" && git push)
