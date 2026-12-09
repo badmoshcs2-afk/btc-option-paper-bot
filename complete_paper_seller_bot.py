@@ -7,7 +7,7 @@ import pandas as pd
 import requests
 
 BASE_URL = "https://api.india.delta.exchange"
-HEADERS = {"Accept": "application/json", "User-Agent": "btc-complete-option-seller/2.0"}
+HEADERS = {"Accept": "application/json", "User-Agent": "btc-complete-option-seller/2.2"}
 IST = ZoneInfo("Asia/Kolkata")
 DB_PATH = "btc_options_history.db"
 REPORT_PATH = "paper_trading_report.txt"
@@ -15,7 +15,21 @@ REPORT_PATH = "paper_trading_report.txt"
 LOTS = 10
 POLL_SECONDS = 120
 SLIPPAGE_PER_LEG = 0.25
+FEE_PER_LEG_USD = 0.15
 MAX_RUNTIME_SECONDS = int(os.environ.get("BOT_MAX_RUNTIME_SECONDS", "0"))
+
+
+def ensure_schema_columns(conn: sqlite3.Connection):
+    existing_cols = {row[1] for row in conn.execute("PRAGMA table_info(paper_trades)").fetchall()}
+    migrations = {
+        "exit_oi": "ALTER TABLE paper_trades ADD COLUMN exit_oi REAL",
+        "exit_spot": "ALTER TABLE paper_trades ADD COLUMN exit_spot REAL",
+        "gross_pnl_usd": "ALTER TABLE paper_trades ADD COLUMN gross_pnl_usd REAL",
+        "fees_usd": "ALTER TABLE paper_trades ADD COLUMN fees_usd REAL",
+    }
+    for col, ddl in migrations.items():
+        if col not in existing_cols:
+            conn.execute(ddl)
 
 
 def init_db(db_path: str = DB_PATH):
@@ -40,13 +54,18 @@ def init_db(db_path: str = DB_PATH):
                 exit_time_ist TEXT,
                 exit_ts REAL,
                 exit_price REAL,
+                exit_oi REAL,
+                exit_spot REAL,
                 exit_reason TEXT,
                 pnl_per_unit REAL,
+                gross_pnl_usd REAL,
+                fees_usd REAL,
                 total_pnl_usd REAL,
                 win INTEGER
             )
             """
         )
+        ensure_schema_columns(conn)
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS spot_ticks (
@@ -75,6 +94,34 @@ def init_db(db_path: str = DB_PATH):
         conn.commit()
     finally:
         conn.close()
+
+
+def extract_strike(symbol: str) -> str:
+    for part in str(symbol).split("-"):
+        if part.isdigit() and len(part) >= 4:
+            return f"{int(part):,}"
+    return "-"
+
+
+def fmt_num(val, decimals: int = 2, prefix: str = "") -> str:
+    if val is None or (isinstance(val, float) and pd.isna(val)):
+        return "N/A"
+    return f"{prefix}{float(val):.{decimals}f}"
+
+
+def fmt_oi(val) -> str:
+    if val is None or (isinstance(val, float) and pd.isna(val)):
+        return "N/A"
+    return f"{float(val):,.0f}"
+
+
+def fmt_oi_change(entry_oi, exit_or_cur_oi) -> str:
+    if entry_oi is None or exit_or_cur_oi is None:
+        return "N/A"
+    if pd.isna(entry_oi) or pd.isna(exit_or_cur_oi) or float(entry_oi) <= 0:
+        return "N/A"
+    pct = ((float(exit_or_cur_oi) - float(entry_oi)) / float(entry_oi)) * 100.0
+    return f"{pct:+.1f}%"
 
 
 def fetch_option_tickers() -> pd.DataFrame:
@@ -119,6 +166,8 @@ def close_trade(
     trade_id: int,
     entry_price: float,
     raw_exit_price: float,
+    exit_oi: float,
+    exit_spot: float,
     lots: int,
     exit_ts: float,
     exit_ist_str: str,
@@ -126,8 +175,10 @@ def close_trade(
 ):
     exit_price = max(0.0, raw_exit_price + SLIPPAGE_PER_LEG)
     pnl_per_unit = entry_price - exit_price
-    total_pnl_usd = pnl_per_unit * lots
-    win = 1 if pnl_per_unit > 0 else 0
+    gross_pnl_usd = pnl_per_unit * lots
+    fees_usd = FEE_PER_LEG_USD * lots * 2
+    total_pnl_usd = gross_pnl_usd - fees_usd
+    win = 1 if total_pnl_usd > 0 else 0
     conn.execute(
         """
         UPDATE paper_trades
@@ -135,8 +186,12 @@ def close_trade(
             exit_time_ist = ?,
             exit_ts = ?,
             exit_price = ?,
+            exit_oi = ?,
+            exit_spot = ?,
             exit_reason = ?,
             pnl_per_unit = ?,
+            gross_pnl_usd = ?,
+            fees_usd = ?,
             total_pnl_usd = ?,
             win = ?
         WHERE id = ?
@@ -145,8 +200,12 @@ def close_trade(
             exit_ist_str,
             exit_ts,
             round(exit_price, 4),
+            round(exit_oi, 2),
+            round(exit_spot, 2),
             reason,
             round(pnl_per_unit, 4),
+            round(gross_pnl_usd, 2),
+            round(fees_usd, 2),
             round(total_pnl_usd, 2),
             win,
             trade_id,
@@ -188,8 +247,8 @@ def open_trade(
             now_ist_str,
             now_ts,
             round(entry_price, 4),
-            oi_val,
-            spot_val,
+            round(oi_val, 2),
+            round(spot_val, 2),
             sl_price,
             tp_price,
         ),
@@ -198,7 +257,7 @@ def open_trade(
 
 def evaluate_cycle(conn: sqlite3.Connection, df: pd.DataFrame, now_ist: datetime):
     if df.empty:
-        return 0.0, "NEUTRAL"
+        return 0.0, "NEUTRAL", {}
 
     now_ts = now_ist.timestamp()
     now_ist_str = now_ist.strftime("%Y-%m-%d %H:%M:%S")
@@ -222,23 +281,23 @@ def evaluate_cycle(conn: sqlite3.Connection, df: pd.DataFrame, now_ist: datetime
         strat = t["strategy"]
 
         if t["sl_price"] is not None and cur_price >= float(t["sl_price"]):
-            close_trade(conn, t["id"], entry_price, cur_price, t["lots"], now_ts, now_ist_str, "STOP_LOSS_HIT")
+            close_trade(conn, t["id"], entry_price, cur_price, cur_oi, spot, t["lots"], now_ts, now_ist_str, "STOP_LOSS_HIT")
             continue
 
         if t["tp_price"] is not None and cur_price <= float(t["tp_price"]):
-            close_trade(conn, t["id"], entry_price, cur_price, t["lots"], now_ts, now_ist_str, "TAKE_PROFIT_HIT")
+            close_trade(conn, t["id"], entry_price, cur_price, cur_oi, spot, t["lots"], now_ts, now_ist_str, "TAKE_PROFIT_HIT")
             continue
 
         if strat == "WIN_09_15_PREM_8_15" and hhmm >= 1500:
-            close_trade(conn, t["id"], entry_price, cur_price, t["lots"], now_ts, now_ist_str, "TIME_EXIT_1500_IST")
+            close_trade(conn, t["id"], entry_price, cur_price, cur_oi, spot, t["lots"], now_ts, now_ist_str, "TIME_EXIT_1500_IST")
         elif strat == "HIGH_OI_EXIT_OI_DROP" and entry_oi > 0 and cur_oi <= entry_oi * 0.92:
-            close_trade(conn, t["id"], entry_price, cur_price, t["lots"], now_ts, now_ist_str, "OI_DROPPED_8PCT")
+            close_trade(conn, t["id"], entry_price, cur_price, cur_oi, spot, t["lots"], now_ts, now_ist_str, "OI_DROPPED_8PCT")
         elif strat == "EXPIRY_1600_4X_SL" and hhmm >= 1730:
-            close_trade(conn, t["id"], entry_price, cur_price, t["lots"], now_ts, now_ist_str, "EXPIRY_EXIT_1730_IST")
+            close_trade(conn, t["id"], entry_price, cur_price, cur_oi, spot, t["lots"], now_ts, now_ist_str, "EXPIRY_EXIT_1730_IST")
         elif strat == "OVERNIGHT_2100_1500" and (1455 <= hhmm <= 1530) and ((now_ts - float(t["entry_ts"])) >= 6 * 3600):
-            close_trade(conn, t["id"], entry_price, cur_price, t["lots"], now_ts, now_ist_str, "OVERNIGHT_EXIT_1500_IST")
+            close_trade(conn, t["id"], entry_price, cur_price, cur_oi, spot, t["lots"], now_ts, now_ist_str, "OVERNIGHT_EXIT_1500_IST")
         elif (now_ts - float(t["entry_ts"])) >= 8 * 3600:
-            close_trade(conn, t["id"], entry_price, cur_price, t["lots"], now_ts, now_ist_str, "MAX_HOLD_8H")
+            close_trade(conn, t["id"], entry_price, cur_price, cur_oi, spot, t["lots"], now_ts, now_ist_str, "MAX_HOLD_8H")
 
     active_syms = {r[0] for r in conn.execute("SELECT symbol FROM paper_trades WHERE status = 'OPEN'").fetchall()}
     open_strats = {r[0] for r in conn.execute("SELECT strategy FROM paper_trades WHERE status = 'OPEN'").fetchall()}
@@ -279,66 +338,191 @@ def evaluate_cycle(conn: sqlite3.Connection, df: pd.DataFrame, now_ist: datetime
             open_trade(conn, "RANGE_STRANGLE_LEG", cands.iloc[0], LOTS, now_ts, now_ist_str, sl_mult=3.0, tp_mult=0.45)
 
     conn.commit()
-    return spot, trend
+    return spot, trend, ticker_map
 
 
-def build_report_text(conn: sqlite3.Connection, now_ist: datetime | None = None) -> str:
+def compute_max_drawdown(closed_df: pd.DataFrame) -> float:
+    if closed_df.empty:
+        return 0.0
+    ordered = closed_df.sort_values("id")
+    cum = ordered["total_pnl_usd"].astype(float).cumsum()
+    peak = cum.cummax()
+    dd = cum - peak
+    return float(dd.min()) if not dd.empty else 0.0
+
+
+def build_monthly_table(closed_df: pd.DataFrame) -> str:
+    months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+    if closed_df.empty:
+        return "YEAR  " + " ".join(f"{m:>7}" for m in months) + f" {'TOTAL':>9}\n2026  " + " ".join(f"{'0.00':>7}" for _ in months) + f" {'$0.00':>9}"
+
+    df_m = closed_df.copy()
+    dt_col = pd.to_datetime(df_m["exit_time_ist"].fillna(df_m["entry_time_ist"]), errors="coerce")
+    df_m["year"] = dt_col.dt.year.fillna(2026).astype(int)
+    df_m["month"] = dt_col.dt.month.fillna(12).astype(int)
+
+    out_lines = ["YEAR  " + " ".join(f"{m:>7}" for m in months) + f" {'TOTAL':>9}"]
+    for yr, grp in sorted(df_m.groupby("year"), reverse=True):
+        row_parts = [f"{yr:<4}"]
+        yr_total = 0.0
+        for m_idx in range(1, 13):
+            val = float(grp.loc[grp["month"] == m_idx, "total_pnl_usd"].sum())
+            yr_total += val
+            row_parts.append(f"{val:>7.2f}")
+        row_parts.append(f"{yr_total:>9.2f}")
+        out_lines.append("  ".join(row_parts))
+    return "\n".join(out_lines)
+
+
+def build_report_text(
+    conn: sqlite3.Connection,
+    now_ist: datetime | None = None,
+    ticker_map: dict | None = None,
+    spot: float = 0.0,
+    trend: str = "NEUTRAL",
+) -> str:
     now_str = (now_ist or datetime.now(IST)).strftime("%Y-%m-%d %H:%M:%S IST")
+    ticker_map = ticker_map or {}
     closed_df = pd.read_sql_query("SELECT * FROM paper_trades WHERE status = 'CLOSED' ORDER BY id DESC", conn)
     open_df = pd.read_sql_query("SELECT * FROM paper_trades WHERE status = 'OPEN' ORDER BY id DESC", conn)
 
     lines = []
-    lines.append("=" * 84)
-    lines.append(f"COMPLETE 10-LOT BTC PAPER OPTION SELLER REPORT | {now_str}")
-    lines.append("=" * 84)
-    lines.append(f"Open Trades   : {len(open_df)}")
-    lines.append(f"Closed Trades : {len(closed_df)}")
+    lines.append("=" * 132)
+    lines.append(f"PROFESSIONAL 10-LOT BTC OPTION SELLER BACKTEST & FORWARD-TEST REPORT | {now_str}")
+    lines.append("=" * 132)
+    lines.append(f"BTC Spot Price : ${spot:,.2f} | Market Regime (4H): {trend} | Lots Per Trade: {LOTS}")
+    lines.append(f"Open Trades    : {len(open_df)} | Closed Trades: {len(closed_df)}")
 
     if closed_df.empty:
-        lines.append("\nStatus: Collecting live Delta Exchange data and waiting for strategy triggers.")
-        lines.append("Once trades open and close, win rate, gross profit, gross loss, and net PnL appear here.")
+        lines.append("Portfolio PnL  : Waiting for first closed trade (see active open legs below).")
+    else:
+        total_trades = len(closed_df)
+        wins = int(closed_df["win"].sum())
+        losses = total_trades - wins
+        win_rate = (wins / total_trades) * 100.0
+        net_pnl = float(closed_df["total_pnl_usd"].sum())
+        gross_profit = float(closed_df.loc[closed_df["total_pnl_usd"] > 0, "total_pnl_usd"].sum())
+        gross_loss = float(closed_df.loc[closed_df["total_pnl_usd"] < 0, "total_pnl_usd"].sum())
+        total_fees = float(closed_df["fees_usd"].fillna(0.0).sum()) if "fees_usd" in closed_df.columns else 0.0
+        profit_factor = (gross_profit / abs(gross_loss)) if gross_loss < 0 else float("inf")
+        pf_str = f"{profit_factor:.2f}" if profit_factor != float("inf") else "INF"
+        max_dd = compute_max_drawdown(closed_df)
+        expectancy = net_pnl / total_trades
+        best_trade = float(closed_df["total_pnl_usd"].max())
+        worst_trade = float(closed_df["total_pnl_usd"].min())
+
+        lines.append(f"Net PnL (USD)  : ${net_pnl:+.2f} | Win Rate: {win_rate:.2f}% ({wins}W / {losses}L) | Trades: {total_trades}")
+        lines.append(f"Profit Factor  : {pf_str} | Max Drawdown: ${max_dd:+.2f} | Total Fees: ${total_fees:.2f} | Expectancy: ${expectancy:+.2f}/trade")
+        lines.append(f"Gross Profit   : +${gross_profit:.2f} | Gross Loss: -${abs(gross_loss):.2f} | Best/Worst: +${best_trade:.2f} / ${worst_trade:+.2f}")
+
+    lines.append("\n--- YEAR-WISE & MONTHLY NET PNL (USD) ---")
+    lines.append(build_monthly_table(closed_df))
+
+    all_strategies = sorted(set(open_df["strategy"].tolist() + closed_df["strategy"].tolist()))
+    if not all_strategies:
+        lines.append("\nNo trades recorded yet. Collecting live Delta Exchange option ticks...")
         return "\n".join(lines)
 
-    total_trades = len(closed_df)
-    wins = int(closed_df["win"].sum())
-    losses = total_trades - wins
-    win_rate = (wins / total_trades) * 100.0
-    net_pnl = float(closed_df["total_pnl_usd"].sum())
-    gross_profit = float(closed_df.loc[closed_df["total_pnl_usd"] > 0, "total_pnl_usd"].sum())
-    gross_loss = float(closed_df.loc[closed_df["total_pnl_usd"] < 0, "total_pnl_usd"].sum())
-    best_trade = float(closed_df["total_pnl_usd"].max())
-    worst_trade = float(closed_df["total_pnl_usd"].min())
+    for strat in all_strategies:
+        s_closed = closed_df[closed_df["strategy"] == strat]
+        s_open = open_df[open_df["strategy"] == strat]
 
-    lines.append(f"Win Rate      : {win_rate:.2f}% ({wins} Wins / {losses} Losses)")
-    lines.append(f"Gross Profit  : +${gross_profit:.2f}")
-    lines.append(f"Gross Loss    : -${abs(gross_loss):.2f}")
-    lines.append(f"Net PnL       : ${net_pnl:+.2f} (10 lots per trade)")
-    lines.append(f"Best / Worst  : +${best_trade:.2f} / ${worst_trade:+.2f}")
+        lines.append("\n" + "=" * 132)
+        lines.append(f"STRATEGY: {strat}  |  Open Legs: {len(s_open)}  |  Closed Legs: {len(s_closed)}")
+        lines.append("=" * 132)
 
-    lines.append("\n--- PERFORMANCE BY STRATEGY ---")
-    by_strat = (
-        closed_df.groupby("strategy", as_index=False)
-        .agg(
-            trades=("id", "count"),
-            wins=("win", "sum"),
-            win_rate_pct=("win", lambda s: round(float(s.mean() * 100.0), 2)),
-            gross_profit_usd=("total_pnl_usd", lambda s: round(float(s[s > 0].sum()), 2)),
-            gross_loss_usd=("total_pnl_usd", lambda s: round(float(s[s < 0].sum()), 2)),
-            net_pnl_usd=("total_pnl_usd", lambda s: round(float(s.sum()), 2)),
-        )
-    )
-    lines.append(by_strat.to_string(index=False))
+        if not s_closed.empty:
+            c_cnt = len(s_closed)
+            c_wins = int(s_closed["win"].sum())
+            c_losses = c_cnt - c_wins
+            c_wr = (c_wins / c_cnt) * 100.0
+            c_gp = float(s_closed.loc[s_closed["total_pnl_usd"] > 0, "total_pnl_usd"].sum())
+            c_gl = float(s_closed.loc[s_closed["total_pnl_usd"] < 0, "total_pnl_usd"].sum())
+            c_net = float(s_closed["total_pnl_usd"].sum())
+            c_pf = f"{(c_gp / abs(c_gl)):.2f}" if c_gl < 0 else "INF"
+            c_dd = compute_max_drawdown(s_closed)
+            c_exp = c_net / c_cnt
+            lines.append(
+                f"Metrics -> Trades: {c_cnt} | Wins: {c_wins} | Losses: {c_losses} | Win Rate: {c_wr:.2f}% | "
+                f"Profit Factor: {c_pf} | Max DD: ${c_dd:+.2f} | Expectancy: ${c_exp:+.2f}"
+            )
+            lines.append(
+                f"PnL     -> Net PnL: ${c_net:+.2f} | Gross Profit: +${c_gp:.2f} | Gross Loss: -${abs(c_gl):.2f}"
+            )
+        else:
+            lines.append("Metrics -> 0 closed trades yet for this strategy.")
 
-    lines.append("\n--- RECENT CLOSED TRADES (UP TO 20) ---")
-    recent = closed_df[
-        ["id", "strategy", "symbol", "lots", "entry_price", "exit_price", "exit_reason", "total_pnl_usd", "win"]
-    ].head(20)
-    lines.append(recent.to_string(index=False))
+        if not s_open.empty:
+            lines.append("\n[OPEN LEGS]")
+            open_rows_fmt = []
+            for idx, (_, r) in enumerate(s_open.iterrows(), start=1):
+                sym = str(r["symbol"])
+                live = ticker_map.get(sym, {})
+                cur_px = live.get("price")
+                cur_oi = live.get("oi")
+                leg_type = "SELL CALL" if "CALL" in str(r["side"]) else "SELL PUT"
+                unrealized = ((float(r["entry_price"]) - float(cur_px)) * int(r["lots"])) if cur_px is not None else None
+                open_rows_fmt.append(
+                    {
+                        "Leg": f"#{idx}",
+                        "ID": int(r["id"]),
+                        "Leg_Action": f"{leg_type} @ {extract_strike(sym)}",
+                        "Symbol": sym,
+                        "Entry_Time_IST": r["entry_time_ist"],
+                        "Entry_$": fmt_num(r["entry_price"], 2, "$"),
+                        "Live_$": fmt_num(cur_px, 2, "$"),
+                        "SL_$": fmt_num(r["sl_price"], 2, "$"),
+                        "TP_$": fmt_num(r["tp_price"], 2, "$"),
+                        "Entry_OI": fmt_oi(r["entry_oi"]),
+                        "Live_OI": fmt_oi(cur_oi),
+                        "OI_Chg": fmt_oi_change(r["entry_oi"], cur_oi),
+                        "Lots": int(r["lots"]),
+                        "Unrealized_$": fmt_num(unrealized, 2, "$") if unrealized is not None else "N/A",
+                    }
+                )
+            lines.append(pd.DataFrame(open_rows_fmt).to_string(index=False))
+
+        if not s_closed.empty:
+            lines.append("\n[CLOSED TRADE & LEG LOG]")
+            closed_rows_fmt = []
+            for idx, (_, r) in enumerate(s_closed.iterrows(), start=1):
+                sym = str(r["symbol"])
+                leg_type = "SELL CALL" if "CALL" in str(r["side"]) else "SELL PUT"
+                fees_val = float(r["fees_usd"]) if "fees_usd" in r and pd.notna(r["fees_usd"]) else 0.0
+                closed_rows_fmt.append(
+                    {
+                        "Leg": f"#{idx}",
+                        "ID": int(r["id"]),
+                        "Leg_Action": f"{leg_type} @ {extract_strike(sym)}",
+                        "Symbol": sym,
+                        "Entry_Time_IST": r["entry_time_ist"],
+                        "Exit_Time_IST": r["exit_time_ist"] or "N/A",
+                        "Entry_$": fmt_num(r["entry_price"], 2, "$"),
+                        "Exit_$": fmt_num(r["exit_price"], 2, "$"),
+                        "SL_$": fmt_num(r["sl_price"], 2, "$"),
+                        "TP_$": fmt_num(r["tp_price"], 2, "$"),
+                        "Entry_OI": fmt_oi(r["entry_oi"]),
+                        "Exit_OI": fmt_oi(r["exit_oi"]),
+                        "OI_Chg": fmt_oi_change(r["entry_oi"], r["exit_oi"]),
+                        "Fees_$": fmt_num(fees_val, 2, "$"),
+                        "Net_$": f"${float(r['total_pnl_usd']):+.2f}",
+                        "Exit_Reason": r["exit_reason"] or "N/A",
+                        "Result": "WIN" if int(r["win"]) == 1 else "LOSS",
+                    }
+                )
+            lines.append(pd.DataFrame(closed_rows_fmt).to_string(index=False))
+
     return "\n".join(lines)
 
 
-def save_report_and_snapshot(conn: sqlite3.Connection, spot: float, trend: str, now_ist: datetime):
-    report_txt = build_report_text(conn, now_ist)
+def save_report_and_snapshot(
+    conn: sqlite3.Connection,
+    spot: float,
+    trend: str,
+    now_ist: datetime,
+    ticker_map: dict | None = None,
+):
+    report_txt = build_report_text(conn, now_ist, ticker_map=ticker_map, spot=spot, trend=trend)
     with open(REPORT_PATH, "w", encoding="utf-8") as f:
         f.write(report_txt + "\n")
 
@@ -383,8 +567,8 @@ def main():
             df = fetch_option_tickers()
             conn = sqlite3.connect(DB_PATH)
             try:
-                spot, trend = evaluate_cycle(conn, df, now_ist)
-                report_txt = save_report_and_snapshot(conn, spot, trend, now_ist)
+                spot, trend, ticker_map = evaluate_cycle(conn, df, now_ist)
+                report_txt = save_report_and_snapshot(conn, spot, trend, now_ist, ticker_map=ticker_map)
                 cycle += 1
                 print(
                     f"[{now_ist.strftime('%Y-%m-%d %H:%M:%S IST')}] Cycle #{cycle} | "
