@@ -1,21 +1,63 @@
-====================================================================================
-COMPLETE 10-LOT BTC PAPER OPTION SELLER REPORT | 2026-12-09 09:30:11 IST
-====================================================================================
-Open Trades   : 2
-Closed Trades : 3
-Win Rate      : 100.00% (3 Wins / 0 Losses)
-Gross Profit  : +$263.32
-Gross Loss    : -$0.00
-Net PnL       : $+263.32 (10 lots per trade)
-Best / Worst  : +$114.31 / $+73.60
+====================================================================================================================================
+PROFESSIONAL 10-LOT BTC OPTION SELLER BACKTEST & FORWARD-TEST REPORT | 2026-12-09 16:00:32 IST
+====================================================================================================================================
+BTC Spot Price : $48,657.40 | Market Regime (4H): RANGE | Lots Per Trade: 10
+Open Trades    : 3 | Closed Trades: 7
+Net PnL (USD)  : $-1902.06 | Win Rate: 85.71% (6W / 1L) | Trades: 7
+Profit Factor  : 0.22 | Max Drawdown: $-2425.16 | Total Fees: $12.00 | Expectancy: $-271.72/trade
+Gross Profit   : +$523.10 | Gross Loss: -$2425.16 | Best/Worst: +$114.31 / $-2425.16
 
---- PERFORMANCE BY STRATEGY ---
-            strategy  trades  wins  win_rate_pct  gross_profit_usd  gross_loss_usd  net_pnl_usd
-HIGH_OI_EXIT_OI_DROP       1     1         100.0             75.41             0.0        75.41
-  RANGE_STRANGLE_LEG       2     2         100.0            187.91             0.0       187.91
+--- YEAR-WISE & MONTHLY NET PNL (USD) ---
+YEAR      JAN     FEB     MAR     APR     MAY     JUN     JUL     AUG     SEP     OCT     NOV     DEC     TOTAL
+2026     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00     0.00  -1902.06   -1902.06
 
---- RECENT CLOSED TRADES (UP TO 20) ---
- id             strategy             symbol  lots  entry_price  exit_price     exit_reason  total_pnl_usd  win
-  5   RANGE_STRANGLE_LEG P-BTC-44200-091226    10      13.4193      6.0598 TAKE_PROFIT_HIT          73.60    1
-  2   RANGE_STRANGLE_LEG P-BTC-42000-091226    10      13.3445      1.9134 TAKE_PROFIT_HIT         114.31    1
-  1 HIGH_OI_EXIT_OI_DROP P-BTC-40000-091226    10       8.6574      1.1166 TAKE_PROFIT_HIT          75.41    1
+====================================================================================================================================
+STRATEGY: EXPIRY_1600_4X_SL  |  Open Legs: 1  |  Closed Legs: 0
+====================================================================================================================================
+Metrics -> 0 closed trades yet for this strategy.
+
+[OPEN LEGS]
+Leg  ID        Leg_Action             Symbol      Entry_Time_IST Entry_$ Live_$   SL_$ TP_$ Entry_OI Live_OI OI_Chg  Lots Unrealized_$
+ #1  10 SELL PUT @ 47,800 P-BTC-47800-091226 2026-12-09 16:00:32   $4.84  $5.09 $19.37  N/A       85      85  -0.0%    10       $-2.50
+
+====================================================================================================================================
+STRATEGY: HIGH_OI_EXIT_OI_DROP  |  Open Legs: 1  |  Closed Legs: 3
+====================================================================================================================================
+Metrics -> Trades: 3 | Wins: 2 | Losses: 1 | Win Rate: 66.67% | Profit Factor: 0.07 | Max DD: $-2425.16 | Expectancy: $-754.08
+PnL     -> Net PnL: $-2262.24 | Gross Profit: +$162.92 | Gross Loss: -$2425.16
+
+[OPEN LEGS]
+Leg  ID          Leg_Action              Symbol      Entry_Time_IST Entry_$ Live_$   SL_$  TP_$ Entry_OI Live_OI OI_Chg  Lots Unrealized_$
+ #1   8 SELL CALL @ 108,000 C-BTC-108000-251226 2026-12-09 15:52:30   $7.75  $7.53 $31.02 $2.71      222     222  +0.0%    10        $2.21
+
+[CLOSED TRADE & LEG LOG]
+Leg  ID         Leg_Action             Symbol      Entry_Time_IST       Exit_Time_IST Entry_$  Exit_$   SL_$  TP_$ Entry_OI Exit_OI OI_Chg Fees_$     Net_$     Exit_Reason Result
+ #1   6 SELL CALL @ 49,000 C-BTC-49000-091226 2026-12-09 15:46:29 2026-12-09 15:52:30  $17.73 $259.95 $70.93 $6.21      375     274 -26.9%  $3.00 $-2425.16   STOP_LOSS_HIT   LOSS
+ #2   4 SELL CALL @ 50,000 C-BTC-50000-091226 2026-12-09 09:16:08 2026-12-09 15:46:29  $10.89   $1.84 $43.55 $3.81      843     510 -39.5%  $3.00   $+87.51 TAKE_PROFIT_HIT    WIN
+ #3   1  SELL PUT @ 40,000 P-BTC-40000-091226 2026-12-08 23:42:11 2026-12-09 09:16:08   $8.66   $1.12 $34.63 $3.03      723     N/A    N/A  $0.00   $+75.41 TAKE_PROFIT_HIT    WIN
+
+====================================================================================================================================
+STRATEGY: RANGE_STRANGLE_LEG  |  Open Legs: 1  |  Closed Legs: 3
+====================================================================================================================================
+Metrics -> Trades: 3 | Wins: 3 | Losses: 0 | Win Rate: 100.00% | Profit Factor: INF | Max DD: $+0.00 | Expectancy: $+85.99
+PnL     -> Net PnL: $+257.97 | Gross Profit: +$257.97 | Gross Loss: -$0.00
+
+[OPEN LEGS]
+Leg  ID        Leg_Action             Symbol      Entry_Time_IST Entry_$ Live_$   SL_$  TP_$ Entry_OI Live_OI OI_Chg  Lots Unrealized_$
+ #1   9 SELL PUT @ 48,000 P-BTC-48000-091226 2026-12-09 15:56:30   $9.01 $11.06 $27.02 $4.05      148     130 -12.0%    10      $-20.49
+
+[CLOSED TRADE & LEG LOG]
+Leg  ID        Leg_Action             Symbol      Entry_Time_IST       Exit_Time_IST Entry_$ Exit_$   SL_$  TP_$ Entry_OI Exit_OI OI_Chg Fees_$    Net_$     Exit_Reason Result
+ #1   7 SELL PUT @ 47,800 P-BTC-47800-091226 2026-12-09 15:50:30 2026-12-09 15:52:30   $8.15  $0.84 $24.44 $3.67       70      84 +20.0%  $3.00  $+70.06 TAKE_PROFIT_HIT    WIN
+ #2   5 SELL PUT @ 44,200 P-BTC-44200-091226 2026-12-09 09:20:09 2026-12-09 09:30:11  $13.42  $6.06 $40.26 $6.04      199     N/A    N/A  $0.00  $+73.60 TAKE_PROFIT_HIT    WIN
+ #3   2 SELL PUT @ 42,000 P-BTC-42000-091226 2026-12-08 23:46:12 2026-12-09 09:16:08  $13.34  $1.91 $40.03 $6.00      115     N/A    N/A  $0.00 $+114.31 TAKE_PROFIT_HIT    WIN
+
+====================================================================================================================================
+STRATEGY: WIN_09_15_PREM_8_15  |  Open Legs: 0  |  Closed Legs: 1
+====================================================================================================================================
+Metrics -> Trades: 1 | Wins: 1 | Losses: 0 | Win Rate: 100.00% | Profit Factor: INF | Max DD: $+0.00 | Expectancy: $+102.21
+PnL     -> Net PnL: $+102.21 | Gross Profit: +$102.21 | Gross Loss: -$0.00
+
+[CLOSED TRADE & LEG LOG]
+Leg  ID        Leg_Action             Symbol      Entry_Time_IST       Exit_Time_IST Entry_$ Exit_$   SL_$  TP_$ Entry_OI Exit_OI OI_Chg Fees_$    Net_$     Exit_Reason Result
+ #1   3 SELL PUT @ 34,000 P-BTC-34000-111226 2026-12-09 09:16:08 2026-12-09 15:46:29  $12.51  $1.99 $37.52 $5.00       69      69  +0.2%  $3.00 $+102.21 TAKE_PROFIT_HIT    WIN
