@@ -28,9 +28,12 @@ jobs:
       - name: Run 10-lot paper option selling bot cycle
         run: python complete_paper_seller_bot.py
 
-      - name: Commit updated database and detailed report
+      - name: Generate backtest HTML report
+        run: python generate_backtest_dashboard.py
+
+      - name: Commit updated database and detailed reports
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add btc_options_history.db paper_trading_report.txt
-          git diff --staged --quiet || (git commit -m "Update paper trades, win rate, and PnL report" && git push)
+          git add btc_options_history.db paper_trading_report.txt backtest_report.html
+          git diff --staged --quiet || (git commit -m "Update paper trades, win rate, and PnL reports" && git push)
