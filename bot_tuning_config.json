@@ -1,0 +1,21 @@
+{
+  "updated_ist": "2026-12-10 20:05:36 IST",
+  "expiry_policy": {
+    "allowed_expiries": [
+      "TODAY",
+      "TOMORROW"
+    ],
+    "daily_expiry_hard_exit_hhmm": 1730,
+    "rollover_to_tomorrow_hhmm": 1730
+  },
+  "risk_guardrails": {
+    "max_sl_mult": 2.5,
+    "min_oi": 500,
+    "min_trades_to_promote": 20
+  },
+  "rankings": {
+    "top_strategy": null,
+    "best_time_window": null,
+    "best_strike_distance_band": null
+  }
+}
