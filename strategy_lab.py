@@ -1,5 +1,6 @@
 import os
 import sqlite3
+import sys
 import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -384,7 +385,8 @@ def write_lab_report(conn: sqlite3.Connection, now_ist: datetime, spot: float, t
 def main():
     init_lab_db()
     start_ts = time.time()
-    print(f"Strategy Lab started (poll={POLL_SECONDS}s).")
+    single_run = ("--once" in sys.argv) or (os.getenv("GITHUB_ACTIONS", "").lower() == "true")
+    print(f"Strategy Lab started (single_run={single_run}, poll={POLL_SECONDS}s).")
     while True:
         now_ist = datetime.now(IST)
         try:
@@ -398,6 +400,8 @@ def main():
         except Exception as exc:
             print(f"[{now_ist.strftime('%Y-%m-%d %H:%M:%S IST')}] Lab warning: {exc}")
 
+        if single_run:
+            break
         if MAX_RUNTIME_SECONDS > 0 and (time.time() - start_ts) >= MAX_RUNTIME_SECONDS:
             break
         time.sleep(POLL_SECONDS)
