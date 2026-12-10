@@ -1,5 +1,5 @@
 ====================================================================================================================
-STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-10 20:09:59 IST
+STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-10 20:22:07 IST
 Allowed Expiries: TODAY (2026-12-10) & TOMORROW (2026-12-11) | Daily Expiry Cutoff: 17:30 IST
 ====================================================================================================================
 TOP STRATEGY SO FAR (PROVISIONAL - <20 trades): MAIN_RANGE_STRANGLE_LEG | Net PnL: $+257.97 | Trades: 3
@@ -9,23 +9,24 @@ TOP STRATEGY SO FAR (PROVISIONAL - <20 trades): MAIN_RANGE_STRANGLE_LEG | Net Pn
    MAIN_RANGE_STRANGLE_LEG       3 3/0    100.0  INF    $+0.00  $+85.99       257.97      474.17      False
   MAIN_WIN_09_15_PREM_8_15       1 1/0    100.0  INF    $+0.00 $+102.21       102.21      431.72      False
    LAB_PREM_5_10_SL3X_TP50       1 1/0    100.0  INF    $+0.00  $+81.05        81.05      353.47      False
-LAB_PREM_10_20_SL2_5X_TP60       2 1/1     50.0 0.17  $-557.46 $-230.48      -460.96    -1063.15      False
+LAB_PREM_10_20_SL2_5X_TP60       3 1/2     33.3 0.17  $-562.96 $-155.49      -466.46     -841.09      False
  MAIN_HIGH_OI_EXIT_OI_DROP       4 3/1     75.0 0.08 $-2425.16 $-558.23     -2232.94    -3459.28      False
 
 [MISTAKE / LOSS DIAGNOSIS]
                                                                        mistake_tag  loss_trades  total_loss_usd  avg_loss_usd
 WIDE_SL_MULT+LARGE_LOSS_SPIKE+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1        -2425.16      -2425.16
              LARGE_LOSS_SPIKE+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1         -557.46       -557.46
+                              LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1           -5.50         -5.50
 
 [BEST TIME INTERVALS]
          window  trades  win_pct   pf  exp_usd  net_pnl_usd
       06_11_IST       3    100.0  INF  $+87.77       263.32
 21_06_OVERNIGHT       2    100.0  INF  $+94.86       189.72
-15_1730_PRE_EXP       6     66.7 0.09 $-450.95     -2705.71
+15_1730_PRE_EXP       7     57.1 0.09 $-387.32     -2711.21
 
 [BEST STRIKE DISTANCE BANDS]
    dist_band  trades  win_pct   pf  exp_usd  net_pnl_usd
 20%+_FAR_OTM       3    100.0  INF  $+70.85       212.56
    8-20%_OTM       2    100.0  INF  $+94.86       189.72
 3-8%_MID_OTM       2    100.0  INF  $+80.56       161.11
-   0-3%_NEAR       4     50.0 0.06 $-704.01     -2816.06
+   0-3%_NEAR       5     40.0 0.06 $-564.31     -2821.56
