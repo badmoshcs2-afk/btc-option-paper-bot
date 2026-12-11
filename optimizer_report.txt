@@ -1,5 +1,5 @@
 ====================================================================================================================
-STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-11 05:35:41 IST
+STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-11 20:29:17 IST
 Allowed Expiries: TODAY (2026-12-11) & TOMORROW (2026-12-12) | Daily Expiry Cutoff: 17:30 IST
 ====================================================================================================================
 TOP STRATEGY SO FAR (PROVISIONAL - <20 trades): MAIN_RANGE_STRANGLE_LEG | Net PnL: $+257.97 | Trades: 3
