@@ -1,6 +1,6 @@
 ====================================================================================================================
-STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-11 20:29:17 IST
-Allowed Expiries: TODAY (2026-12-11) & TOMORROW (2026-12-12) | Daily Expiry Cutoff: 17:30 IST
+STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-12 13:02:00 IST
+Allowed Expiries: TODAY (2026-12-12) & TOMORROW (2026-12-13) | Daily Expiry Cutoff: 17:30 IST
 ====================================================================================================================
 TOP STRATEGY SO FAR (PROVISIONAL - <20 trades): MAIN_RANGE_STRANGLE_LEG | Net PnL: $+257.97 | Trades: 3
 
@@ -16,7 +16,7 @@ LAB_PREM_10_20_SL2_5X_TP60       3 1/2     33.3 0.17  $-562.96 $-155.49      -46
                                                                        mistake_tag  loss_trades  total_loss_usd  avg_loss_usd
 WIDE_SL_MULT+LARGE_LOSS_SPIKE+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1        -2425.16      -2425.16
              LARGE_LOSS_SPIKE+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1         -557.46       -557.46
-                                                         WIDE_SL_MULT+LOW_ENTRY_OI            1         -209.71       -209.71
+                                  WIDE_SL_MULT+LOW_ENTRY_OI+BEYOND_TOMORROW_EXPIRY            1         -209.71       -209.71
                               LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1           -5.50         -5.50
 
 [BEST TIME INTERVALS]
