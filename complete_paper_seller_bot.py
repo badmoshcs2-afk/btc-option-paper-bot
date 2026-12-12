@@ -81,6 +81,9 @@ def init_db(db_path: str = DB_PATH):
             )
             """
         )
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(paper_trades)").fetchall()}
+        if "expiry_date" not in cols:
+            conn.execute("ALTER TABLE paper_trades ADD COLUMN expiry_date TEXT")
         conn.commit()
     finally:
         conn.close()
@@ -94,7 +97,6 @@ def extract_strike_num(symbol: str) -> float | None:
 
 
 def parse_expiry_date(symbol: str) -> str | None:
-    # Matches symbols like BTC-C-95000-101226 or BTC-101226-95000-C (DDMMYY)
     for part in str(symbol).split("-"):
         if len(part) == 6 and part.isdigit():
             dd = int(part[0:2])
@@ -161,7 +163,7 @@ def open_trade(
     oi_val = float(row["oi"]) if "oi" in row and pd.notna(row["oi"]) else 0.0
     spot_val = float(row["spot_price"])
     sym_str = str(row["symbol"])
-    exp_str = str(row.get("expiry_date") or "")
+    exp_str = str(row.get("expiry_date") or parse_expiry_date(sym_str) or "")
     ctype = str(row.get("contract_type", "")).lower()
     side = "SELL_CALL" if ("-C-" in sym_str or "call" in ctype) else "SELL_PUT"
 
@@ -251,7 +253,7 @@ def evaluate_cycle(conn: sqlite3.Connection, df: pd.DataFrame, now_ist: datetime
     max_sl_mult = float(cfg["risk_guardrails"].get("max_sl_mult", 2.5))
     min_oi = float(cfg["risk_guardrails"].get("min_oi", 500))
 
-    spot = float(df["spot_price"].iloc[0])
+    spot = float(df["spot_price"].median())
     ticker_map = df.set_index("symbol").to_dict(orient="index")
 
     open_rows = conn.execute("SELECT * FROM paper_trades WHERE status = 'OPEN'").fetchall()
@@ -260,12 +262,16 @@ def evaluate_cycle(conn: sqlite3.Connection, df: pd.DataFrame, now_ist: datetime
     for raw_t in open_rows:
         t = dict(zip(col_names, raw_t))
         sym = t["symbol"]
-        if sym not in ticker_map:
-            continue
-        cur_price = float(ticker_map[sym]["price"])
-        cur_oi = float(ticker_map[sym].get("oi") or 0.0)
         entry_price = float(t["entry_price"])
         exp_date = str(t.get("expiry_date") or parse_expiry_date(sym) or "")
+
+        if sym not in ticker_map:
+            if (now_ts - float(t["entry_ts"])) >= 3600:
+                close_trade(conn, t["id"], entry_price, entry_price, 0.0, spot, t["lots"], now_ts, now_ist_str, "STALE_TICKER_EXIT")
+            continue
+
+        cur_price = float(ticker_map[sym]["price"])
+        cur_oi = float(ticker_map[sym].get("oi") or 0.0)
 
         if exp_date == today_str and hhmm >= hard_exit_hhmm:
             close_trade(conn, t["id"], entry_price, cur_price, cur_oi, spot, t["lots"], now_ts, now_ist_str, "EXPIRY_1730_IST_EXIT")
@@ -283,12 +289,11 @@ def evaluate_cycle(conn: sqlite3.Connection, df: pd.DataFrame, now_ist: datetime
     filtered = df[
         df["expiry_date"].isin(valid_expiries)
         & (df["oi"].fillna(0.0) >= min_oi)
-        & (df["price"] >= 4.0)
+        & (df["price"] >= 3.0)
     ].copy()
     filtered["otm_pct"] = ((filtered["strike_price"] - spot).abs() / spot) * 100.0
     filtered = filtered[filtered["otm_pct"] >= MIN_OTM_PCT]
 
-    # After 17:30 IST, only allow tomorrow's expiry for new entries
     if hhmm >= rollover_hhmm:
         tomorrow_str = (now_ist + timedelta(days=1)).strftime("%Y-%m-%d")
         filtered = filtered[filtered["expiry_date"] == tomorrow_str]
@@ -307,7 +312,7 @@ def evaluate_cycle(conn: sqlite3.Connection, df: pd.DataFrame, now_ist: datetime
                 open_trade(conn, "MAIN_RANGE_STRANGLE_LEG", pick, LOTS, now_ts, now_ist_str, sl_mult=2.0, tp_mult=0.5, max_sl_mult=max_sl_mult)
 
         if "MAIN_WIN_09_15_PREM_8_15" not in open_strats and 600 <= hhmm <= 1500:
-            prem = avail[(avail["price"] >= 6.0) & (avail["price"] <= 20.0)]
+            prem = avail[(avail["price"] >= 5.0) & (avail["price"] <= 25.0)]
             if not prem.empty:
                 open_trade(conn, "MAIN_WIN_09_15_PREM_8_15", prem.iloc[0], LOTS, now_ts, now_ist_str, sl_mult=2.0, tp_mult=0.45, max_sl_mult=max_sl_mult)
 
