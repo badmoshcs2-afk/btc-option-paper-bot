@@ -1,6 +1,6 @@
 ====================================================================================================================
-STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-14 22:14:49 IST
-Allowed Expiries: TODAY (2026-12-14) & TOMORROW (2026-12-15) | Daily Expiry Cutoff: 17:30 IST
+STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-15 18:32:53 IST
+Allowed Expiries: TODAY (2026-12-15) & TOMORROW (2026-12-16) | Daily Expiry Cutoff: 17:30 IST
 ====================================================================================================================
 TOP STRATEGY SO FAR (PROVISIONAL - <20 trades): MAIN_WIN_09_15_PREM_8_15 | Net PnL: $+102.21 | Trades: 1
 
@@ -19,7 +19,7 @@ MAIN_MAIN_WIN_09_15_PREM_8_15       1 0/1      0.0  0.00    $+0.00   $-5.50     
 WIDE_SL_MULT+LARGE_LOSS_SPIKE+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1        -2425.16      -2425.16
              LARGE_LOSS_SPIKE+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1         -557.46       -557.46
                                   WIDE_SL_MULT+LOW_ENTRY_OI+BEYOND_TOMORROW_EXPIRY            1         -209.71       -209.71
-                                                                 STALE_TICKER_EXIT            3          -16.50         -5.50
+                                                            BEYOND_TOMORROW_EXPIRY            3          -16.50         -5.50
                  WIDE_SL_MULT+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            2          -11.00         -5.50
                               LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1           -5.50         -5.50
 
