@@ -1,5 +1,5 @@
 ================================================================================================================================
-PARALLEL STRATEGY LAB LEADERBOARD (10 LOTS) | 2026-12-16 23:06:31 IST | BTC Spot: $42,890.40
+PARALLEL STRATEGY LAB LEADERBOARD (10 LOTS) | 2026-12-17 05:05:19 IST | BTC Spot: $43,901.60
 ================================================================================================================================
 
 [VARIANT RANKING BY NET PNL]
@@ -7,8 +7,12 @@ PARALLEL STRATEGY LAB LEADERBOARD (10 LOTS) | 2026-12-16 23:06:31 IST | BTC Spot
    WIN_18_20_SL3X_TP40     0       1 1/0 100.0%  INF  $+102.23
    HIGH_OI_DROP5_09_15     0       1 1/0 100.0%  INF   $+85.46
    WIN_11_15_SL2X_TP50     0       1 1/0 100.0%  INF   $+85.46
-   PREM_5_10_SL3X_TP50     0       5 3/2  60.0% 1.25   $+53.53
+   PREM_5_10_SL3X_TP50     1       5 3/2  60.0% 1.25   $+53.53
 PREM_10_20_SL2_5X_TP60     0       5 2/3  40.0% 0.35  $-369.73
+
+[ACTIVE SHADOW OPEN LEGS]
+ ID             Variant           Leg           Entry_IST Entry_$ Live_$   SL_$  TP_$ Entry_OI Live_OI OI_Chg
+ 14 PREM_5_10_SL3X_TP50 CALL @ 47,600 2026-12-17 05:05:19   $7.48  $7.73 $18.71 $3.74      907     907  -0.0%
 
 [RECENT CLOSED SHADOW TRADES (UP TO 40)]
  ID                Variant           Leg           Entry_IST            Exit_IST Entry_$ Exit_$      SL/TP          OI(E->X)       Exit_Reason    Net_$

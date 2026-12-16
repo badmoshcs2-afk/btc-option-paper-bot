@@ -1,6 +1,6 @@
 ====================================================================================================================
-STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-16 23:06:31 IST
-Allowed Expiries: TODAY (2026-12-16) & TOMORROW (2026-12-17) | Daily Expiry Cutoff: 17:30 IST
+STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-17 05:05:20 IST
+Allowed Expiries: TODAY (2026-12-17) & TOMORROW (2026-12-18) | Daily Expiry Cutoff: 17:30 IST
 ====================================================================================================================
 TOP STRATEGY SO FAR (PROVISIONAL - <20 trades): LAB_WIN_18_20_SL3X_TP40 | Net PnL: $+102.23 | Trades: 1
 
