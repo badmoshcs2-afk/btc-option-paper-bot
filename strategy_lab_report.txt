@@ -1,15 +1,20 @@
 ================================================================================================================================
-PARALLEL STRATEGY LAB LEADERBOARD (10 LOTS) | 2026-12-22 14:21:49 IST | BTC Spot: $45,475.90
+PARALLEL STRATEGY LAB LEADERBOARD (10 LOTS) | 2026-12-22 21:56:59 IST | BTC Spot: $45,366.40
 ================================================================================================================================
 
 [VARIANT RANKING BY NET PNL]
                 Variant  Open  Closed  W/L   Win%   PF Net_PnL_$
-    PREM_5_10_SL3X_TP50     0      12 10/2  83.3% 3.26  $+486.73
+    PREM_5_10_SL3X_TP50     1      12 10/2  83.3% 3.26  $+486.73
     HIGH_OI_DROP5_09_15     0       3  3/0 100.0%  INF  $+223.58
  PREM_10_20_SL2_5X_TP60     0      10  7/3  70.0% 1.39  $+219.90
-WIN_21_00_SL4X_EXIT1500     0       2  2/0 100.0%  INF  $+105.97
+WIN_21_00_SL4X_EXIT1500     1       2  2/0 100.0%  INF  $+105.97
     WIN_18_20_SL3X_TP40     0       1  1/0 100.0%  INF  $+102.23
     WIN_11_15_SL2X_TP50     0       1  1/0 100.0%  INF   $+85.46
+
+[ACTIVE SHADOW OPEN LEGS]
+ ID                 Variant           Leg           Entry_IST Entry_$ Live_$   SL_$  TP_$ Entry_OI Live_OI OI_Chg
+ 31 WIN_21_00_SL4X_EXIT1500 CALL @ 48,800 2026-12-22 21:56:59   $6.85  $7.10 $17.12 $2.74      652     652  +0.0%
+ 30     PREM_5_10_SL3X_TP50 CALL @ 48,800 2026-12-22 21:56:59   $6.85  $7.10 $17.12 $3.42      652     652  +0.0%
 
 [RECENT CLOSED SHADOW TRADES (UP TO 40)]
  ID                 Variant           Leg           Entry_IST            Exit_IST Entry_$ Exit_$      SL/TP          OI(E->X)       Exit_Reason    Net_$
