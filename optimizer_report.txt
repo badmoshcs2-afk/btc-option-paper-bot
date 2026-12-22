@@ -1,25 +1,26 @@
 ====================================================================================================================
-STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-22 21:56:59 IST
-Allowed Expiries: TODAY (2026-12-22) & TOMORROW (2026-12-23) | Daily Expiry Cutoff: 17:30 IST
+STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-23 03:08:03 IST
+Allowed Expiries: TODAY (2026-12-23) & TOMORROW (2026-12-24) | Daily Expiry Cutoff: 17:30 IST
 ====================================================================================================================
 TOP STRATEGY SO FAR (PROVISIONAL - <20 trades): MAIN_MAIN_WIN_09_15_PREM_8_15 | Net PnL: $+533.37 | Trades: 6
 
 [STRATEGY & VARIANT RANKING]
           strategy_or_variant  trades  w_l  win_pct    pf    max_dd  exp_usd  net_pnl_usd  rank_score  qualified
 MAIN_MAIN_WIN_09_15_PREM_8_15       6  5/1     83.3 97.98    $+0.00  $+88.89       533.37      670.59      False
-      LAB_PREM_5_10_SL3X_TP50      12 10/2     83.3  3.26  $-215.21  $+40.56       486.73      473.28      False
       LAB_WIN_18_20_SL3X_TP40       1  1/0    100.0   INF    $+0.00 $+102.23       102.23      431.80      False
      MAIN_WIN_09_15_PREM_8_15       1  1/0    100.0   INF    $+0.00 $+102.21       102.21      431.72      False
       LAB_HIGH_OI_DROP5_09_15       3  3/0    100.0   INF    $+0.00  $+74.53       223.58      419.13      False
       MAIN_RANGE_STRANGLE_LEG       4  3/1     75.0 46.90    $-5.50  $+63.12       252.47      405.34      False
       LAB_WIN_11_15_SL2X_TP50       1  1/0    100.0   INF    $+0.00  $+85.46        85.46      369.78      False
-  LAB_WIN_21_00_SL4X_EXIT1500       2  2/0    100.0   INF    $+0.00  $+52.98       105.97      281.73      False
    LAB_PREM_10_20_SL2_5X_TP60      10  7/3     70.0  1.39  $-568.46  $+21.99       219.90      100.50      False
        MAIN_EXPIRY_1600_4X_SL       1  0/1      0.0  0.00    $+0.00   $-5.50        -5.50      -20.34      False
+      LAB_PREM_5_10_SL3X_TP50      13 10/3     76.9  0.40 $-1557.80  $-82.39     -1071.07    -1451.30      False
+  LAB_WIN_21_00_SL4X_EXIT1500       3  2/1     66.7  0.07 $-1557.80 $-483.94     -1451.83    -2590.23      False
     MAIN_HIGH_OI_EXIT_OI_DROP       4  3/1     75.0  0.08 $-2425.16 $-558.23     -2232.94    -3459.28      False
 
 [MISTAKE / LOSS DIAGNOSIS]
                                                                        mistake_tag  loss_trades  total_loss_usd  avg_loss_usd
+                                                                  LARGE_LOSS_SPIKE            2        -3115.60      -1557.80
 WIDE_SL_MULT+LARGE_LOSS_SPIKE+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1        -2425.16      -2425.16
              LARGE_LOSS_SPIKE+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1         -557.46       -557.46
                                   WIDE_SL_MULT+LOW_ENTRY_OI+BEYOND_TOMORROW_EXPIRY            1         -209.71       -209.71
@@ -30,14 +31,14 @@ WIDE_SL_MULT+LARGE_LOSS_SPIKE+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPI
 [BEST TIME INTERVALS]
          window  trades  win_pct    pf  exp_usd  net_pnl_usd
       06_11_IST      19     84.2 93.08  $+79.97      1519.35
-21_06_OVERNIGHT       9    100.0   INF  $+70.84       637.52
       11_15_IST       4    100.0   INF  $+85.46       341.84
     1730_21_IST       4     75.0  1.46  $+24.25        96.98
+21_06_OVERNIGHT      11     81.8  0.20 $-225.28     -2478.08
 15_1730_PRE_EXP       9     44.4  0.09 $-302.47     -2722.21
 
 [BEST STRIKE DISTANCE BANDS]
-   dist_band  trades  win_pct     pf  exp_usd  net_pnl_usd
-3-8%_MID_OTM      22     86.4 101.20  $+75.15      1653.36
-   8-20%_OTM      13     92.3   5.01  $+64.62       840.12
-20%+_FAR_OTM       3    100.0    INF  $+70.85       212.56
-   0-3%_NEAR       7     28.6   0.06 $-404.65     -2832.56
+   dist_band  trades  win_pct   pf  exp_usd  net_pnl_usd
+3-8%_MID_OTM      24     79.2 0.53  $-60.93     -1462.24
+   8-20%_OTM      13     92.3 5.01  $+64.62       840.12
+20%+_FAR_OTM       3    100.0  INF  $+70.85       212.56
+   0-3%_NEAR       7     28.6 0.06 $-404.65     -2832.56
