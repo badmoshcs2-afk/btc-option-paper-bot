@@ -1,5 +1,5 @@
 ====================================================================================================
-BTC MAIN PAPER SELLER (10 LOTS) | 2026-12-22 07:41:34 IST | Spot: $45,079.60
+BTC MAIN PAPER SELLER (10 LOTS) | 2026-12-22 14:21:47 IST | Spot: $45,475.90
 Allowed Expiries: ['2026-12-22', '2026-12-23'] | Cutoff: 1730 IST | Min OI: 500 | Max SL Mult: 2.5x
-Open Trades: 1 | Closed Trades: 15 | Closed Net PnL: $-1559.59
+Open Trades: 0 | Closed Trades: 16 | Closed Net PnL: $-1350.39
 ====================================================================================================
