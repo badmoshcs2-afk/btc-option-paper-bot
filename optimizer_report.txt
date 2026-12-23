@@ -1,6 +1,6 @@
 ====================================================================================================================
-STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-23 21:18:43 IST
-Allowed Expiries: TODAY (2026-12-23) & TOMORROW (2026-12-24) | Daily Expiry Cutoff: 17:30 IST
+STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-24 02:30:19 IST
+Allowed Expiries: TODAY (2026-12-24) & TOMORROW (2026-12-25) | Daily Expiry Cutoff: 17:30 IST
 ====================================================================================================================
 TOP STRATEGY SO FAR (PROVISIONAL - <20 trades): MAIN_MAIN_WIN_09_15_PREM_8_15 | Net PnL: $+533.37 | Trades: 6
 
@@ -20,7 +20,7 @@ MAIN_MAIN_WIN_09_15_PREM_8_15       6  5/1     83.3 97.98    $+0.00  $+88.89    
 
 [MISTAKE / LOSS DIAGNOSIS]
                                                                        mistake_tag  loss_trades  total_loss_usd  avg_loss_usd
-                                                                  LARGE_LOSS_SPIKE            2        -3115.60      -1557.80
+                                           LARGE_LOSS_SPIKE+BEYOND_TOMORROW_EXPIRY            2        -3115.60      -1557.80
 WIDE_SL_MULT+LARGE_LOSS_SPIKE+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1        -2425.16      -2425.16
              LARGE_LOSS_SPIKE+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1         -557.46       -557.46
                                   WIDE_SL_MULT+LOW_ENTRY_OI+BEYOND_TOMORROW_EXPIRY            1         -209.71       -209.71
