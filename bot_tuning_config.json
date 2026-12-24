@@ -1,5 +1,5 @@
 {
-  "updated_ist": "2026-12-24 06:49:09 IST",
+  "updated_ist": "2026-12-24 13:09:22 IST",
   "expiry_policy": {
     "allowed_expiries": [
       "TODAY",
@@ -15,7 +15,7 @@
   },
   "rankings": {
     "top_strategy": null,
-    "best_time_window": null,
+    "best_time_window": "06_11_IST",
     "best_strike_distance_band": null
   }
 }
