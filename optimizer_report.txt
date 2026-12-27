@@ -1,6 +1,6 @@
 ====================================================================================================================
-STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-27 20:29:41 IST
-Allowed Expiries: TODAY (2026-12-27) & TOMORROW (2026-12-28) | Daily Expiry Cutoff: 17:30 IST
+STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-28 01:01:22 IST
+Allowed Expiries: TODAY (2026-12-28) & TOMORROW (2026-12-29) | Daily Expiry Cutoff: 17:30 IST
 ====================================================================================================================
 TOP STRATEGY SO FAR (PROVISIONAL - <20 trades): MAIN_MAIN_WIN_09_15_PREM_8_15 | Net PnL: $+703.94 | Trades: 7
 
