@@ -1,22 +1,24 @@
 ================================================================================================================================
-PARALLEL STRATEGY LAB LEADERBOARD (10 LOTS) | 2026-12-28 08:33:18 IST | BTC Spot: $48,589.60
+PARALLEL STRATEGY LAB LEADERBOARD (10 LOTS) | 2026-12-28 16:51:04 IST | BTC Spot: $48,363.40
 ================================================================================================================================
 
 [VARIANT RANKING BY NET PNL]
                 Variant  Open  Closed  W/L   Win%   PF Net_PnL_$
- PREM_10_20_SL2_5X_TP60     1      11  8/3  72.7% 1.69  $+390.47
+ PREM_10_20_SL2_5X_TP60     1      12  9/3  75.0% 1.96  $+543.41
     HIGH_OI_DROP5_09_15     0       4  4/0 100.0%  INF  $+323.84
     WIN_18_20_SL3X_TP40     0       2  2/0 100.0%  INF  $+105.84
     WIN_11_15_SL2X_TP50     0       1  1/0 100.0%  INF   $+85.46
-    PREM_5_10_SL3X_TP50     0      14 11/3  78.6% 0.43 $-1019.23
+    PREM_5_10_SL3X_TP50     1      14 11/3  78.6% 0.43 $-1019.23
 WIN_21_00_SL4X_EXIT1500     0       3  2/1  66.7% 0.07 $-1451.83
 
 [ACTIVE SHADOW OPEN LEGS]
- ID                Variant          Leg           Entry_IST Entry_$ Live_$   SL_$  TP_$ Entry_OI Live_OI OI_Chg
- 36 PREM_10_20_SL2_5X_TP60 PUT @ 46,800 2026-12-28 01:01:22  $16.61 $10.27 $41.53 $6.64      835     491 -41.2%
+ ID                Variant           Leg           Entry_IST Entry_$ Live_$   SL_$  TP_$ Entry_OI Live_OI OI_Chg
+ 38 PREM_10_20_SL2_5X_TP60 CALL @ 52,000 2026-12-28 16:51:04  $10.67 $10.92 $26.69 $4.27      561     561  -0.0%
+ 37    PREM_5_10_SL3X_TP50 CALL @ 52,000 2026-12-28 16:51:04  $10.67 $10.92 $26.69 $5.34      561     561  -0.0%
 
 [RECENT CLOSED SHADOW TRADES (UP TO 40)]
  ID                 Variant           Leg           Entry_IST            Exit_IST Entry_$  Exit_$       SL/TP          OI(E->X)       Exit_Reason     Net_$
+ 36  PREM_10_20_SL2_5X_TP60  PUT @ 46,800 2026-12-28 01:01:22 2026-12-28 16:51:04  $16.61   $1.02  41.53/6.64 835->707 (-15.3%)   TAKE_PROFIT_HIT  $+152.94
  35     WIN_18_20_SL3X_TP40 CALL @ 52,000 2026-12-26 19:04:33 2026-12-26 23:54:09   $8.70   $8.04  21.75/3.48  520->489 (-5.9%) WIN_EXIT_2130_IST    $+3.61
  34     PREM_5_10_SL3X_TP50 CALL @ 52,000 2026-12-26 19:04:33 2026-12-27 03:43:50   $8.70   $3.22  21.75/4.35  520->509 (-2.1%)   TAKE_PROFIT_HIT   $+51.84
  33  PREM_10_20_SL2_5X_TP60 CALL @ 49,200 2026-12-24 06:49:08 2026-12-24 13:09:22  $19.94   $2.58  49.85/7.98 621->295 (-52.5%)   TAKE_PROFIT_HIT  $+170.57
