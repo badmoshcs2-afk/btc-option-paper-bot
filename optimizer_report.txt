@@ -1,14 +1,14 @@
 ====================================================================================================================
-STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-29 17:45:09 IST
-Allowed Expiries: TODAY (2026-12-29) & TOMORROW (2026-12-30) | Daily Expiry Cutoff: 17:30 IST
+STRATEGY RANKER & MISTAKE ANALYZER | 2026-12-30 01:32:10 IST
+Allowed Expiries: TODAY (2026-12-30) & TOMORROW (2026-12-31) | Daily Expiry Cutoff: 17:30 IST
 ====================================================================================================================
 TOP STRATEGY SO FAR (PROVISIONAL - <20 trades): MAIN_MAIN_WIN_09_15_PREM_8_15 | Net PnL: $+698.44 | Trades: 8
 
 [STRATEGY & VARIANT RANKING]
           strategy_or_variant  trades  w_l  win_pct    pf    max_dd  exp_usd  net_pnl_usd  rank_score  qualified
 MAIN_MAIN_WIN_09_15_PREM_8_15       8  6/2     75.0 64.49    $-5.50  $+87.31       698.44      793.97      False
+   LAB_PREM_10_20_SL2_5X_TP60      15 11/4     73.3  2.19  $-568.46  $+45.54       683.14      535.52      False
       LAB_HIGH_OI_DROP5_09_15       5  4/1     80.0 58.88    $-5.50  $+63.67       318.34      452.88      False
-   LAB_PREM_10_20_SL2_5X_TP60      14 10/4     71.4  2.01  $-568.46  $+41.52       581.23      436.42      False
      MAIN_WIN_09_15_PREM_8_15       1  1/0    100.0   INF    $+0.00 $+102.21       102.21      431.72      False
       MAIN_RANGE_STRANGLE_LEG       4  3/1     75.0 46.90    $-5.50  $+63.12       252.47      405.34      False
       LAB_WIN_11_15_SL2X_TP50       1  1/0    100.0   INF    $+0.00  $+85.46        85.46      369.78      False
@@ -24,8 +24,7 @@ MAIN_MAIN_WIN_09_15_PREM_8_15       8  6/2     75.0 64.49    $-5.50  $+87.31    
 WIDE_SL_MULT+LARGE_LOSS_SPIKE+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1        -2425.16      -2425.16
              LARGE_LOSS_SPIKE+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1         -557.46       -557.46
                                   WIDE_SL_MULT+LOW_ENTRY_OI+BEYOND_TOMORROW_EXPIRY            1         -209.71       -209.71
-                                                                 STALE_TICKER_EXIT            4          -22.00         -5.50
-                                                            BEYOND_TOMORROW_EXPIRY            3          -16.50         -5.50
+                                                            BEYOND_TOMORROW_EXPIRY            7          -38.50         -5.50
                  WIDE_SL_MULT+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            2          -11.00         -5.50
                               LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPIRY            1           -5.50         -5.50
 
@@ -33,13 +32,13 @@ WIDE_SL_MULT+LARGE_LOSS_SPIKE+LOW_ENTRY_OI+NEAR_SPOT_STRIKE+BEYOND_TOMORROW_EXPI
          window  trades  win_pct    pf  exp_usd  net_pnl_usd
       06_11_IST      25     72.0 48.75  $+73.54      1838.49
       11_15_IST       5    100.0   INF  $+88.42       442.10
-    1730_21_IST       6     83.3  1.73  $+25.41       152.43
+    1730_21_IST       7     85.7  2.21  $+36.33       254.34
 21_06_OVERNIGHT      12     83.3  0.25 $-193.76     -2325.14
 15_1730_PRE_EXP      11     54.5  0.12 $-239.60     -2635.57
 
 [BEST STRIKE DISTANCE BANDS]
    dist_band  trades  win_pct   pf  exp_usd  net_pnl_usd
-3-8%_MID_OTM      35     74.3 0.73  $-24.23      -848.07
+3-8%_MID_OTM      36     75.0 0.76  $-20.73      -746.16
    8-20%_OTM      14     92.9 5.48  $+67.17       940.38
 20%+_FAR_OTM       3    100.0  INF  $+70.85       212.56
    0-3%_NEAR       7     28.6 0.06 $-404.65     -2832.56
